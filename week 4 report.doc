@@ -1,0 +1,473 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Text To Word</title></head><body><p>&nbsp;</p>
+<h1>WEEK 4 TASK</h1>
+<h2>PREDICTIVE MODELING AND OPTIMIZATION IN LOGISTICS SYSTEMS</h2>
+<h3>Logistics Delivery Time Prediction Using Machine Learning</h3>
+<hr>
+<h2>1. Objective</h2>
+<p>The objective of this project is to apply predictive modeling techniques to a logistics problem. The project predicts delivery time using shipment distance, shipment volume, and transportation cost.</p>
+<p>Two machine learning models, Linear Regression and Random Forest Regression, are developed and compared. The models are evaluated using MAE, RMSE, and R-squared. Cross-validation is also used to check model reliability.</p>
+<p>The project also proposes optimization strategies that can improve logistics operations, reduce delays, and support better resource allocation.</p>
+<hr>
+<h2>2. Problem Definition</h2>
+<p>Delivery delays can affect customer satisfaction, transportation planning, resource utilization, and operating costs.</p>
+<p>The prediction problem is defined as estimating the number of days required to deliver a shipment.</p>
+<p><strong>Target Variable:</strong></p>
+<ul>
+<li>
+<p>Delivery_Days</p>
+</li>
+</ul>
+<p><strong>Input Features:</strong></p>
+<ul>
+<li>
+<p>Distance_KM</p>
+</li>
+<li>
+<p>Shipment_Volume</p>
+</li>
+<li>
+<p>Transportation_Cost</p>
+</li>
+</ul>
+<p>The predicted delivery time can help logistics companies identify possible delays before shipments are dispatched.</p>
+<hr>
+<h2>3. Dataset Description</h2>
+<p>A hypothetical logistics shipment dataset is used for this project.</p>
+<p>The dataset contains the following important variables:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order_ID</td>
+<td>Unique shipment identification</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>Shipment region</td>
+</tr>
+<tr>
+<td>Transport_Mode</td>
+<td>Mode of transportation</td>
+</tr>
+<tr>
+<td>Distance_KM</td>
+<td>Distance travelled in kilometres</td>
+</tr>
+<tr>
+<td>Shipment_Volume</td>
+<td>Volume of the shipment</td>
+</tr>
+<tr>
+<td>Delivery_Days</td>
+<td>Actual delivery time</td>
+</tr>
+<tr>
+<td>Transportation_Cost</td>
+<td>Cost of transportation</td>
+</tr>
+<tr>
+<td>On_Time</td>
+<td>Delivery status</td>
+</tr>
+</tbody>
+</table>
+<p>For predictive modeling, <strong>Distance_KM, Shipment_Volume, and Transportation_Cost</strong> are selected as input features.</p>
+<p><strong>Delivery_Days</strong> is used as the target variable.</p>
+<hr>
+<h2>4. Data Preparation</h2>
+<p>The dataset is loaded using the Pandas library.</p>
+<p>The selected input variables are separated from the target variable.</p>
+<p>The dataset is divided into:</p>
+<ul>
+<li>
+<p><strong>80% Training Data</strong></p>
+</li>
+<li>
+<p><strong>20% Testing Data</strong></p>
+</li>
+</ul>
+<p>The training data is used to train the machine learning models.</p>
+<p>The testing data is used to evaluate how accurately the models predict unseen logistics records.</p>
+<hr>
+<h2>5. Model Selection</h2>
+<p>Two machine learning algorithms are selected for this project.</p>
+<h3>Linear Regression</h3>
+<p>Linear Regression is used as a baseline model.</p>
+<p>It is simple and easy to interpret. It helps understand the basic relationship between logistics variables and delivery time.</p>
+<h3>Random Forest Regression</h3>
+<p>Random Forest Regression is an ensemble machine learning algorithm.</p>
+<p>It can capture non-linear relationships between variables and can provide feature importance values.</p>
+<p>Therefore, Random Forest is useful for identifying important operational factors that affect delivery time.</p>
+<hr>
+<h2>6. Model Training</h2>
+<p>The selected features are used to train both models.</p>
+<p>The Linear Regression model learns the relationship between:</p>
+<p><strong>Distance + Shipment Volume + Transportation Cost → Delivery Time</strong></p>
+<p>The Random Forest model learns more complex relationships between the same variables.</p>
+<p>After training, both models are used to predict delivery time for the testing dataset.</p>
+<hr>
+<h2>7. Evaluation Metrics</h2>
+<p>Three evaluation metrics are used.</p>
+<h3>Mean Absolute Error – MAE</h3>
+<p>MAE measures the average absolute difference between actual and predicted delivery time.</p>
+<p>A lower MAE indicates better prediction accuracy.</p>
+<h3>Root Mean Squared Error – RMSE</h3>
+<p>RMSE measures prediction error while giving more importance to larger errors.</p>
+<p>A lower RMSE indicates better performance.</p>
+<h3>R-Squared – R²</h3>
+<p>R² measures how much variation in delivery time is explained by the model.</p>
+<p>A higher R² indicates better model performance.</p>
+<hr>
+<h2>8. Model Performance Results</h2>
+<p>After running the Python program, the following results should be entered.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th align="right">MAE</th>
+<th align="right">RMSE</th>
+<th align="right">R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear Regression</td>
+<td align="right">Enter Python Output</td>
+<td align="right">Enter Python Output</td>
+<td align="right">Enter Python Output</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td align="right">Enter Python Output</td>
+<td align="right">Enter Python Output</td>
+<td align="right">Enter Python Output</td>
+</tr>
+</tbody>
+</table>
+<p>The model with the lower MAE and RMSE and higher R² will be selected as the better predictive model.</p>
+<hr>
+<h2>9. Actual vs Predicted Delivery Time</h2>
+<p>The Actual vs Predicted visualization compares the actual delivery days with the delivery days predicted by the Random Forest model.</p>
+<p>Points closer to the diagonal reference line indicate more accurate predictions.</p>
+<p>Large differences between actual and predicted values indicate shipments where the model has higher prediction error.</p>
+<p>This visualization helps identify whether the model is performing consistently across different shipments.</p>
+<p><strong>Insert Screenshot of Actual vs Predicted Graph Here</strong></p>
+<hr>
+<h2>10. Model Performance Comparison</h2>
+<p>A bar chart is used to compare the MAE of Linear Regression and Random Forest.</p>
+<p>The model with the smaller MAE has lower average prediction error.</p>
+<p>This visualization provides a simple comparison of the two predictive models.</p>
+<p><strong>Insert Screenshot of Model Comparison Graph Here</strong></p>
+<hr>
+<h2>11. Feature Importance</h2>
+<p>Random Forest provides feature importance values.</p>
+<p>Feature importance shows which input variables contribute more to the model's prediction.</p>
+<p>The three selected variables are:</p>
+<ul>
+<li>
+<p>Distance_KM</p>
+</li>
+<li>
+<p>Shipment_Volume</p>
+</li>
+<li>
+<p>Transportation_Cost</p>
+</li>
+</ul>
+<p>The most important feature can be identified from the feature-importance graph.</p>
+<p>This helps logistics managers understand which operational factor requires greater attention.</p>
+<p><strong>Insert Screenshot of Feature Importance Graph Here</strong></p>
+<hr>
+<h2>12. Cross-Validation</h2>
+<p>Five-fold cross-validation is applied to the Random Forest model.</p>
+<p>The dataset is divided into five parts.</p>
+<p>The model is trained and validated multiple times using different combinations of the data.</p>
+<p>The average cross-validation MAE provides an additional indication of model reliability.</p>
+<p>A lower cross-validation MAE indicates better generalization performance.</p>
+<hr>
+<h2>13. New Shipment Prediction</h2>
+<p>A hypothetical new shipment is created with the following values:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance_KM</td>
+<td align="right">450</td>
+</tr>
+<tr>
+<td>Shipment_Volume</td>
+<td align="right">100</td>
+</tr>
+<tr>
+<td>Transportation_Cost</td>
+<td align="right">2300</td>
+</tr>
+</tbody>
+</table>
+<p>The Random Forest model is used to predict the delivery time for this shipment.</p>
+<p><strong>Predicted Delivery Days:</strong><br>Enter the value shown in the Python output.</p>
+<p>This demonstrates how the model can be used to estimate delivery time before a shipment is dispatched.</p>
+<hr>
+<h1>14. Optimization Strategies</h1>
+<h3>1. Route Optimization</h3>
+<p>The company can reduce unnecessary travel distance by selecting efficient routes.</p>
+<h3>2. Early Delay Detection</h3>
+<p>Shipments with high predicted delivery times can be identified before dispatch.</p>
+<h3>3. Resource Allocation</h3>
+<p>Additional vehicles, drivers, or warehouse resources can be assigned to high-risk shipments.</p>
+<h3>4. Shipment Planning</h3>
+<p>Shipment volume can be compared with vehicle capacity to improve transportation planning.</p>
+<h3>5. Cost-Time Optimization</h3>
+<p>Transportation cost can be evaluated together with predicted delivery time to select an efficient transportation strategy.</p>
+<h3>6. Continuous Monitoring</h3>
+<p>Predicted delivery time should be compared with actual delivery time regularly.</p>
+<p>The model can be retrained when new logistics data becomes available.</p>
+<hr>
+<h1>15. Business Recommendations</h1>
+<p>Based on the predictive analysis, logistics companies should use predicted delivery time as an early-warning indicator.</p>
+<p>Long-distance and high-risk shipments should receive additional monitoring.</p>
+<p>The company should analyze the important features identified by the Random Forest model and focus improvement efforts on these factors.</p>
+<p>A logistics dashboard can combine:</p>
+<ul>
+<li>
+<p>Predicted Delivery Time</p>
+</li>
+<li>
+<p>Actual Delivery Time</p>
+</li>
+<li>
+<p>Transportation Cost</p>
+</li>
+<li>
+<p>Shipment Volume</p>
+</li>
+<li>
+<p>Distance</p>
+</li>
+<li>
+<p>On-Time Delivery Status</p>
+</li>
+</ul>
+<p>This can help managers make faster and more data-driven decisions.</p>
+<hr>
+<h1>16. Python Tools Used</h1>
+<p>The following Python libraries are used:</p>
+<p><strong>Pandas</strong><br>Used for loading and manipulating the logistics dataset.</p>
+<p><strong>NumPy</strong><br>Used for numerical calculations.</p>
+<p><strong>Matplotlib</strong><br>Used to create charts and visualizations.</p>
+<p><strong>Scikit-learn</strong><br>Used for:</p>
+<ul>
+<li>
+<p>Train-test split</p>
+</li>
+<li>
+<p>Linear Regression</p>
+</li>
+<li>
+<p>Random Forest Regression</p>
+</li>
+<li>
+<p>Cross-validation</p>
+</li>
+<li>
+<p>MAE</p>
+</li>
+<li>
+<p>RMSE</p>
+</li>
+<li>
+<p>R²</p>
+</li>
+</ul>
+<hr>
+<h1>17. Key Findings</h1>
+<p>The predictive modeling approach provides a way to estimate delivery time before shipment completion.</p>
+<p>The comparison between Linear Regression and Random Forest helps identify the more suitable model.</p>
+<p>Feature importance helps identify the logistics variables that have greater influence on delivery-time predictions.</p>
+<p>The prediction results can be used to identify potentially delayed shipments and improve operational planning.</p>
+<hr>
+<h1>18. Conclusion</h1>
+<p>This project demonstrates a complete predictive analytics workflow for a logistics delivery-time problem.</p>
+<p>The workflow includes:</p>
+<p><strong>Data Preparation → Feature Selection → Model Training → Prediction → Evaluation → Cross-Validation → Visualization → Optimization</strong></p>
+<p>Linear Regression is used as a baseline model, while Random Forest is used as an advanced predictive model.</p>
+<p>The model can help logistics organizations predict delivery time, identify high-risk shipments, improve resource allocation, optimize routes, and reduce potential delivery delays.</p>
+<p>Therefore, predictive modeling can support better and more data-driven decision-making in logistics operations.</p>
+<hr>
+<h2>19.&nbsp; Python Code</h2>
+<p># ============================================================<br># WEEK 4: PREDICTIVE MODELING AND OPTIMIZATION IN LOGISTICS<br># Delivery Time Prediction using Machine Learning<br># ============================================================</p>
+<p># -----------------------------<br># 1. Import Libraries<br># -----------------------------</p>
+<p>import pandas as pd<br>import numpy as np<br>import matplotlib.pyplot as plt</p>
+<p>from sklearn.model_selection import train_test_split<br>from sklearn.model_selection import cross_val_score</p>
+<p>from sklearn.linear_model import LinearRegression<br>from sklearn.ensemble import RandomForestRegressor</p>
+<p>from sklearn.metrics import (<br>&nbsp; &nbsp; mean_absolute_error,<br>&nbsp; &nbsp; mean_squared_error,<br>&nbsp; &nbsp; r2_score<br>)</p>
+<p><br># -----------------------------<br># 2. Load Dataset<br># -----------------------------</p>
+<p>df = pd.read_csv("Week3_Logistics_Simulated_Dataset.csv")</p>
+<p>print("=" * 60)<br>print("LOGISTICS DATASET")<br>print("=" * 60)</p>
+<p>print("\nFirst 5 Rows:")<br>print(df.head())</p>
+<p>print("\nDataset Shape:")<br>print(df.shape)</p>
+<p>print("\nColumn Names:")<br>print(df.columns)</p>
+<p>print("\nDataset Information:")<br>print(df.info())</p>
+<p>print("\nDescriptive Statistics:")<br>print(df.describe())</p>
+<p><br># -----------------------------<br># 3. Check Missing Values<br># -----------------------------</p>
+<p>print("\n" + "=" * 60)<br>print("MISSING VALUE CHECK")<br>print("=" * 60)</p>
+<p>print(df.isnull().sum())</p>
+<p><br># -----------------------------<br># 4. Select Features and Target<br># -----------------------------</p>
+<p># Features used for prediction<br>features = [<br>&nbsp; &nbsp; "Distance_KM",<br>&nbsp; &nbsp; "Shipment_Volume",<br>&nbsp; &nbsp; "Transportation_Cost"<br>]</p>
+<p>X = df[features]</p>
+<p># Target variable<br>y = df["Delivery_Days"]</p>
+<p>print("\nSelected Features:")<br>print(features)</p>
+<p>print("\nTarget Variable:")<br>print("Delivery_Days")</p>
+<p><br># -----------------------------<br># 5. Train-Test Split<br># -----------------------------</p>
+<p>X_train, X_test, y_train, y_test = train_test_split(<br>&nbsp; &nbsp; X,<br>&nbsp; &nbsp; y,<br>&nbsp; &nbsp; test_size=0.20,<br>&nbsp; &nbsp; random_state=42<br>)</p>
+<p>print("\n" + "=" * 60)<br>print("TRAIN TEST SPLIT")<br>print("=" * 60)</p>
+<p>print("Training Records:", len(X_train))<br>print("Testing Records:", len(X_test))</p>
+<p><br># ============================================================<br># MODEL 1 - LINEAR REGRESSION<br># ============================================================</p>
+<p>print("\n" + "=" * 60)<br>print("LINEAR REGRESSION")<br>print("=" * 60)</p>
+<p><br># Create model<br>linear_model = LinearRegression()</p>
+<p># Train model<br>linear_model.fit(X_train, y_train)</p>
+<p># Prediction<br>linear_pred = linear_model.predict(X_test)</p>
+<p><br># -----------------------------<br># Linear Regression Evaluation<br># -----------------------------</p>
+<p>linear_mae = mean_absolute_error(<br>&nbsp; &nbsp; y_test,<br>&nbsp; &nbsp; linear_pred<br>)</p>
+<p>linear_rmse = np.sqrt(<br>&nbsp; &nbsp; mean_squared_error(<br>&nbsp; &nbsp; &nbsp; &nbsp; y_test,<br>&nbsp; &nbsp; &nbsp; &nbsp; linear_pred<br>&nbsp; &nbsp; )<br>)</p>
+<p>linear_r2 = r2_score(<br>&nbsp; &nbsp; y_test,<br>&nbsp; &nbsp; linear_pred<br>)</p>
+<p>print("\nLinear Regression Results")</p>
+<p>print("MAE:",<br>&nbsp; &nbsp; &nbsp; round(linear_mae, 3))</p>
+<p>print("RMSE:",<br>&nbsp; &nbsp; &nbsp; round(linear_rmse, 3))</p>
+<p>print("R2 Score:",<br>&nbsp; &nbsp; &nbsp; round(linear_r2, 3))</p>
+<p><br># ============================================================<br># MODEL 2 - RANDOM FOREST<br># ============================================================</p>
+<p>print("\n" + "=" * 60)<br>print("RANDOM FOREST REGRESSION")<br>print("=" * 60)</p>
+<p><br># Create Random Forest model<br>rf_model = RandomForestRegressor(<br>&nbsp; &nbsp; n_estimators=200,<br>&nbsp; &nbsp; random_state=42<br>)</p>
+<p># Train model<br>rf_model.fit(X_train, y_train)</p>
+<p># Prediction<br>rf_pred = rf_model.predict(X_test)</p>
+<p><br># -----------------------------<br># Random Forest Evaluation<br># -----------------------------</p>
+<p>rf_mae = mean_absolute_error(<br>&nbsp; &nbsp; y_test,<br>&nbsp; &nbsp; rf_pred<br>)</p>
+<p>rf_rmse = np.sqrt(<br>&nbsp; &nbsp; mean_squared_error(<br>&nbsp; &nbsp; &nbsp; &nbsp; y_test,<br>&nbsp; &nbsp; &nbsp; &nbsp; rf_pred<br>&nbsp; &nbsp; )<br>)</p>
+<p>rf_r2 = r2_score(<br>&nbsp; &nbsp; y_test,<br>&nbsp; &nbsp; rf_pred<br>)</p>
+<p>print("\nRandom Forest Results")</p>
+<p>print("MAE:",<br>&nbsp; &nbsp; &nbsp; round(rf_mae, 3))</p>
+<p>print("RMSE:",<br>&nbsp; &nbsp; &nbsp; round(rf_rmse, 3))</p>
+<p>print("R2 Score:",<br>&nbsp; &nbsp; &nbsp; round(rf_r2, 3))</p>
+<p><br># ============================================================<br># MODEL COMPARISON<br># ============================================================</p>
+<p>print("\n" + "=" * 60)<br>print("MODEL COMPARISON")<br>print("=" * 60)</p>
+<p><br>comparison = pd.DataFrame({</p>
+<p>&nbsp; &nbsp; "Model": [<br>&nbsp; &nbsp; &nbsp; &nbsp; "Linear Regression",<br>&nbsp; &nbsp; &nbsp; &nbsp; "Random Forest"<br>&nbsp; &nbsp; ],</p>
+<p>&nbsp; &nbsp; "MAE": [<br>&nbsp; &nbsp; &nbsp; &nbsp; linear_mae,<br>&nbsp; &nbsp; &nbsp; &nbsp; rf_mae<br>&nbsp; &nbsp; ],</p>
+<p>&nbsp; &nbsp; "RMSE": [<br>&nbsp; &nbsp; &nbsp; &nbsp; linear_rmse,<br>&nbsp; &nbsp; &nbsp; &nbsp; rf_rmse<br>&nbsp; &nbsp; ],</p>
+<p>&nbsp; &nbsp; "R2": [<br>&nbsp; &nbsp; &nbsp; &nbsp; linear_r2,<br>&nbsp; &nbsp; &nbsp; &nbsp; rf_r2<br>&nbsp; &nbsp; ]</p>
+<p>})</p>
+<p>print(comparison)</p>
+<p><br># -----------------------------<br># Select Best Model<br># -----------------------------</p>
+<p>if rf_mae &lt; linear_mae:</p>
+<p>&nbsp; &nbsp; best_model = "Random Forest"</p>
+<p>else:</p>
+<p>&nbsp; &nbsp; best_model = "Linear Regression"</p>
+<p><br>print("\nBest Model:",<br>&nbsp; &nbsp; &nbsp; best_model)</p>
+<p><br># ============================================================<br># 5-FOLD CROSS VALIDATION<br># ============================================================</p>
+<p>print("\n" + "=" * 60)<br>print("5-FOLD CROSS VALIDATION")<br>print("=" * 60)</p>
+<p><br>cv_scores = cross_val_score(<br>&nbsp; &nbsp; rf_model,<br>&nbsp; &nbsp; X,<br>&nbsp; &nbsp; y,<br>&nbsp; &nbsp; cv=5,<br>&nbsp; &nbsp; scoring="neg_mean_absolute_error"<br>)</p>
+<p>cv_mae = -cv_scores.mean()</p>
+<p>print("Cross Validation MAE:",<br>&nbsp; &nbsp; &nbsp; round(cv_mae, 3))</p>
+<p>print("\nIndividual Fold Scores:")</p>
+<p>for i, score in enumerate(<br>&nbsp; &nbsp; &nbsp; &nbsp; -cv_scores,<br>&nbsp; &nbsp; &nbsp; &nbsp; start=1):</p>
+<p>&nbsp; &nbsp; print(<br>&nbsp; &nbsp; &nbsp; &nbsp; "Fold",<br>&nbsp; &nbsp; &nbsp; &nbsp; i,<br>&nbsp; &nbsp; &nbsp; &nbsp; ":",<br>&nbsp; &nbsp; &nbsp; &nbsp; round(score, 3)<br>&nbsp; &nbsp; )</p>
+<p><br># ============================================================<br># FEATURE IMPORTANCE<br># ============================================================</p>
+<p>print("\n" + "=" * 60)<br>print("FEATURE IMPORTANCE")<br>print("=" * 60)</p>
+<p><br>feature_importance = pd.Series(</p>
+<p>&nbsp; &nbsp; rf_model.feature_importances_,</p>
+<p>&nbsp; &nbsp; index=features</p>
+<p>).sort_values(<br>&nbsp; &nbsp; ascending=False<br>)</p>
+<p>print(feature_importance)</p>
+<p><br># Find most important feature<br>most_important_feature = (<br>&nbsp; &nbsp; feature_importance.index[0]<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "\nMost Important Feature:",<br>&nbsp; &nbsp; most_important_feature<br>)</p>
+<p><br># ============================================================<br># VISUALIZATION 1<br># ACTUAL VS PREDICTED<br># ============================================================</p>
+<p>plt.figure(figsize=(8, 5))</p>
+<p>plt.scatter(<br>&nbsp; &nbsp; y_test,<br>&nbsp; &nbsp; rf_pred,<br>&nbsp; &nbsp; alpha=0.7<br>)</p>
+<p># Reference line<br>minimum = min(<br>&nbsp; &nbsp; y_test.min(),<br>&nbsp; &nbsp; rf_pred.min()<br>)</p>
+<p>maximum = max(<br>&nbsp; &nbsp; y_test.max(),<br>&nbsp; &nbsp; rf_pred.max()<br>)</p>
+<p>plt.plot(<br>&nbsp; &nbsp; [minimum, maximum],<br>&nbsp; &nbsp; [minimum, maximum],<br>&nbsp; &nbsp; linestyle="--"<br>)</p>
+<p>plt.xlabel(<br>&nbsp; &nbsp; "Actual Delivery Days"<br>)</p>
+<p>plt.ylabel(<br>&nbsp; &nbsp; "Predicted Delivery Days"<br>)</p>
+<p>plt.title(<br>&nbsp; &nbsp; "Actual vs Predicted Delivery Time"<br>)</p>
+<p>plt.tight_layout()</p>
+<p>plt.show()</p>
+<p><br># ============================================================<br># VISUALIZATION 2<br># MODEL COMPARISON<br># ============================================================</p>
+<p>plt.figure(figsize=(8, 5))</p>
+<p>models = [<br>&nbsp; &nbsp; "Linear Regression",<br>&nbsp; &nbsp; "Random Forest"<br>]</p>
+<p>mae_values = [<br>&nbsp; &nbsp; linear_mae,<br>&nbsp; &nbsp; rf_mae<br>]</p>
+<p>plt.bar(<br>&nbsp; &nbsp; models,<br>&nbsp; &nbsp; mae_values<br>)</p>
+<p>plt.xlabel(<br>&nbsp; &nbsp; "Model"<br>)</p>
+<p>plt.ylabel(<br>&nbsp; &nbsp; "Mean Absolute Error"<br>)</p>
+<p>plt.title(<br>&nbsp; &nbsp; "Model Performance Comparison"<br>)</p>
+<p>plt.tight_layout()</p>
+<p>plt.show()</p>
+<p><br># ============================================================<br># VISUALIZATION 3<br># FEATURE IMPORTANCE<br># ============================================================</p>
+<p>plt.figure(figsize=(8, 5))</p>
+<p>feature_importance.sort_values().plot(<br>&nbsp; &nbsp; kind="barh"<br>)</p>
+<p>plt.xlabel(<br>&nbsp; &nbsp; "Importance"<br>)</p>
+<p>plt.ylabel(<br>&nbsp; &nbsp; "Feature"<br>)</p>
+<p>plt.title(<br>&nbsp; &nbsp; "Random Forest Feature Importance"<br>)</p>
+<p>plt.tight_layout()</p>
+<p>plt.show()</p>
+<p><br># ============================================================<br># VISUALIZATION 4<br># PREDICTION ERROR / RESIDUAL<br># ============================================================</p>
+<p>residuals = (<br>&nbsp; &nbsp; y_test.values - rf_pred<br>)</p>
+<p>plt.figure(figsize=(8, 5))</p>
+<p>plt.scatter(<br>&nbsp; &nbsp; rf_pred,<br>&nbsp; &nbsp; residuals,<br>&nbsp; &nbsp; alpha=0.7<br>)</p>
+<p>plt.axhline(<br>&nbsp; &nbsp; y=0,<br>&nbsp; &nbsp; linestyle="--"<br>)</p>
+<p>plt.xlabel(<br>&nbsp; &nbsp; "Predicted Delivery Days"<br>)</p>
+<p>plt.ylabel(<br>&nbsp; &nbsp; "Prediction Error"<br>)</p>
+<p>plt.title(<br>&nbsp; &nbsp; "Random Forest Residual Analysis"<br>)</p>
+<p>plt.tight_layout()</p>
+<p>plt.show()</p>
+<p><br># ============================================================<br># NEW SHIPMENT PREDICTION<br># ============================================================</p>
+<p>print("\n" + "=" * 60)<br>print("NEW SHIPMENT PREDICTION")<br>print("=" * 60)</p>
+<p><br># Example new shipment<br>new_shipment = pd.DataFrame({</p>
+<p>&nbsp; &nbsp; "Distance_KM": [450],</p>
+<p>&nbsp; &nbsp; "Shipment_Volume": [100],</p>
+<p>&nbsp; &nbsp; "Transportation_Cost": [2300]</p>
+<p>})</p>
+<p><br>print("\nNew Shipment:")<br>print(new_shipment)</p>
+<p><br># Predict delivery days<br>new_prediction = rf_model.predict(<br>&nbsp; &nbsp; new_shipment<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "\nPredicted Delivery Days:",<br>&nbsp; &nbsp; round(<br>&nbsp; &nbsp; &nbsp; &nbsp; new_prediction[0],<br>&nbsp; &nbsp; &nbsp; &nbsp; 2<br>&nbsp; &nbsp; )<br>)</p>
+<p><br># ============================================================<br># BUSINESS INSIGHTS<br># ============================================================</p>
+<p>print("\n" + "=" * 60)<br>print("BUSINESS INSIGHTS")<br>print("=" * 60)</p>
+<p><br>print(<br>&nbsp; &nbsp; "\n1. The machine learning model can estimate "<br>&nbsp; &nbsp; "delivery time before shipment dispatch."<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "\n2. Feature importance identifies the operational "<br>&nbsp; &nbsp; "variables that influence delivery time."<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "\n3. Long-distance shipments can be monitored "<br>&nbsp; &nbsp; "more carefully for possible delays."<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "\n4. High-risk shipments can receive additional "<br>&nbsp; &nbsp; "resources such as vehicles or drivers."<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "\n5. Prediction results can support route planning "<br>&nbsp; &nbsp; "and logistics resource allocation."<br>)</p>
+<p><br># ============================================================<br># OPTIMIZATION RECOMMENDATIONS<br># ============================================================</p>
+<p>print("\n" + "=" * 60)<br>print("OPTIMIZATION RECOMMENDATIONS")<br>print("=" * 60)</p>
+<p><br>print(<br>&nbsp; &nbsp; "\n1. Route Optimization:"<br>&nbsp; &nbsp; "\n &nbsp; Reduce unnecessary travel distance."<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "\n2. Early Delay Detection:"<br>&nbsp; &nbsp; "\n &nbsp; Flag shipments with high predicted delivery time."<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "\n3. Resource Allocation:"<br>&nbsp; &nbsp; "\n &nbsp; Allocate additional vehicles and drivers "<br>&nbsp; &nbsp; "to high-risk shipments."<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "\n4. Shipment Planning:"<br>&nbsp; &nbsp; "\n &nbsp; Plan vehicle capacity based on shipment volume."<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "\n5. Cost Optimization:"<br>&nbsp; &nbsp; "\n &nbsp; Compare transportation cost with predicted "<br>&nbsp; &nbsp; "delivery time."<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "\n6. Continuous Monitoring:"<br>&nbsp; &nbsp; "\n &nbsp; Compare predicted delivery time with actual "<br>&nbsp; &nbsp; "delivery time and retrain the model periodically."<br>)</p>
+<p><br># ============================================================<br># SAVE PREDICTIONS<br># ============================================================</p>
+<p>results = pd.DataFrame({</p>
+<p>&nbsp; &nbsp; "Actual_Delivery_Days":<br>&nbsp; &nbsp; &nbsp; &nbsp; y_test.values,</p>
+<p>&nbsp; &nbsp; "Linear_Regression_Prediction":<br>&nbsp; &nbsp; &nbsp; &nbsp; np.round(<br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; linear_pred,<br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 2<br>&nbsp; &nbsp; &nbsp; &nbsp; ),</p>
+<p>&nbsp; &nbsp; "Random_Forest_Prediction":<br>&nbsp; &nbsp; &nbsp; &nbsp; np.round(<br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; rf_pred,<br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 2<br>&nbsp; &nbsp; &nbsp; &nbsp; )</p>
+<p>})</p>
+<p>results.to_csv(<br>&nbsp; &nbsp; "Week4_Model_Predictions.csv",<br>&nbsp; &nbsp; index=False<br>)</p>
+<p><br># ============================================================<br># FINAL SUMMARY<br># ============================================================</p>
+<p>print("\n" + "=" * 60)<br>print("FINAL SUMMARY")<br>print("=" * 60)</p>
+<p>print(<br>&nbsp; &nbsp; "\nBest Model:",<br>&nbsp; &nbsp; best_model<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "Random Forest MAE:",<br>&nbsp; &nbsp; round(rf_mae, 3)<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "Random Forest RMSE:",<br>&nbsp; &nbsp; round(rf_rmse, 3)<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "Random Forest R2:",<br>&nbsp; &nbsp; round(rf_r2, 3)<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "5-Fold CV MAE:",<br>&nbsp; &nbsp; round(cv_mae, 3)<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "Most Important Feature:",<br>&nbsp; &nbsp; most_important_feature<br>)</p>
+<p>print(<br>&nbsp; &nbsp; "New Shipment Predicted Delivery Days:",<br>&nbsp; &nbsp; round(new_prediction[0], 2)<br>)</p>
+<p>print("\nWeek 4 analysis completed successfully!")</p></body></html>
